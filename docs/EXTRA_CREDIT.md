@@ -6,7 +6,7 @@ This project covers all four extra-credit options. All evidence is in [`docs/evi
 |---|---|---|
 | Run metrics (+5) | Built into the pipeline | `output/run_metrics.json` after any run; a saved copy in [`docs/evidence/run_metrics.json`](evidence/run_metrics.json) |
 | GHCR image with a version tag (+5) | `ghcr.io/helenbarrow/penguins-etl:1.0.0` is public, for linux/amd64 and linux/arm64. An anonymous (logged-out) pull and run was checked on 2026-12-01 | [`docs/evidence/ghcr-image.txt`](evidence/ghcr-image.txt), and the `docker run ghcr.io/...` command in the README |
-| Database load (+5) | 5 documents in `penguins.summary` on MongoDB Atlas. A second run replaced them (still 5 documents), on 2026-12-01 | [`atlas-run.log`](evidence/atlas-run.log), [`atlas-documents.txt`](evidence/atlas-documents.txt) (the documents read back from Atlas) |
+| Database load (+5) | 5 documents in `penguins.summary` on MongoDB Atlas. A second run replaced them (still 5 documents), on 2026-12-01 | [`atlas-summary.png`](evidence/atlas-summary.png) (Atlas Data Explorer screenshot), [`atlas-run.log`](evidence/atlas-run.log), [`atlas-documents.txt`](evidence/atlas-documents.txt) (the documents read back from Atlas) |
 | Cloud execution on EC2 (+5) | The GHCR image ran on `t3.micro` instance `i-08626f941a1be61b3` (Amazon Linux 2023, x86_64, us-east-1d) on 2026-12-01. The pipeline and all 31 tests passed; the instance was then terminated | [`ec2/ec2-run.txt`](evidence/ec2/ec2-run.txt) (run log and the saved output files), [`ec2/instance.json`](evidence/ec2/instance.json), [`ec2/console-output.txt`](evidence/ec2/console-output.txt) (raw console) |
 
 ---
@@ -73,6 +73,10 @@ docker run --rm -v "$(pwd)/data:/app/data:ro" -v "$(pwd)/output:/app/output" -e 
 ```
 
 The log of that run ([`atlas-run.log`](evidence/atlas-run.log)) ends with `Saved 5 documents to MongoDB Atlas`. Each document's `_id` is `"<species>/<island>"`, so running the pipeline again replaces the 5 documents instead of adding copies. [`atlas-documents.txt`](evidence/atlas-documents.txt) shows the documents read back from the collection afterwards.
+
+The Atlas Data Explorer shows the same 5 documents in `Cluster0` → `penguins` → `summary`:
+
+![MongoDB Atlas Data Explorer showing the 5 summary documents in penguins.summary](evidence/atlas-summary.png)
 
 Troubleshooting: `ServerSelectionTimeoutError` means Atlas could not be reached (usually the Atlas **Network Access** list does not include the computer's IP address); `Authentication failed` means the user name or password is wrong.
 
