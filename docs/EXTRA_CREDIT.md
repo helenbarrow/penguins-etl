@@ -5,7 +5,7 @@ Extra credit is capped at 15 points, and this project covers all four options (4
 | Option | Status | Evidence |
 |---|---|---|
 | Run metrics (+5) | Built into the pipeline | `output/run_metrics.json`, `docs/evidence/run_metrics.json` |
-| GHCR image with a version tag (+5) | Steps below | `docs/evidence/ghcr-image.txt`, the `docker run ghcr.io/...` command in the README |
+| GHCR image with a version tag (+5) | Done: `ghcr.io/helenbarrow/penguins-etl:1.0.0` is public, for linux/amd64 and linux/arm64; an anonymous pull and run was checked on 2026-12-01 | `docs/evidence/ghcr-image.txt`, the `docker run ghcr.io/...` command in the README |
 | Database load (+5) | Built in; needs your Atlas variables | `docs/evidence/atlas-run.log`, an Atlas screenshot |
 | Cloud execution on EC2 (+5) | Steps below | `docs/evidence/ec2/` (log, output, instance info, screenshot) |
 

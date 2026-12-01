@@ -1,0 +1,26 @@
+Name:      ghcr.io/helenbarrow/penguins-etl:1.0.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:a1d526e40ee0e1878499511b41a3ae55d40c72aaa7b2c43824db969ac6928329
+           
+Manifests: 
+  Name:        ghcr.io/helenbarrow/penguins-etl:1.0.0@sha256:43f9e2e00d282c6e6661ca7674973c1e6c54f35f3793b75a02282ca36b9c9cc8
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+               
+  Name:        ghcr.io/helenbarrow/penguins-etl:1.0.0@sha256:746a3fe99066e0481269b571875459e0d8190a0806c3dde7a9685c175a04bdb5
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/arm64
+               
+  Name:        ghcr.io/helenbarrow/penguins-etl:1.0.0@sha256:3af2c56a0ef7df5467401c38cfab25da9ed211a7b7b0bed72eebf30244fb620d
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:43f9e2e00d282c6e6661ca7674973c1e6c54f35f3793b75a02282ca36b9c9cc8
+    vnd.docker.reference.type:   attestation-manifest
+               
+  Name:        ghcr.io/helenbarrow/penguins-etl:1.0.0@sha256:ef861048509468f611d9fb0305d74663196bf7423e50f1db0441ed7f3bd8752d
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:746a3fe99066e0481269b571875459e0d8190a0806c3dde7a9685c175a04bdb5
+    vnd.docker.reference.type:   attestation-manifest
