@@ -93,9 +93,9 @@
   <text x="1160" y="626" text-anchor="middle" fill="#57606a">5 documents</text>
 
   <!-- Run-time configuration -->
-  <rect x="530" y="615" width="470" height="62" rx="10" fill="#ffffff" stroke="#57606a" stroke-dasharray="5 4"/>
-  <text x="765" y="640" text-anchor="middle" font-weight="bold">Run-time configuration (environment variables, docker run -e)</text>
-  <text x="765" y="660" text-anchor="middle" fill="#57606a">INPUT_PATH, OUTPUT_DIR, MONGODB_ATLAS_URL / _USER / _PWD: never in the image</text>
+  <rect x="440" y="615" width="610" height="62" rx="10" fill="#ffffff" stroke="#57606a" stroke-dasharray="5 4"/>
+  <text x="745" y="640" text-anchor="middle" font-weight="bold">Run-time configuration (environment variables, docker run -e)</text>
+  <text x="745" y="660" text-anchor="middle" fill="#57606a">INPUT_PATH, OUTPUT_DIR, MONGODB_ATLAS_URL / _USER / _PWD: never in the image</text>
 
   <!-- Image source -->
   <text x="20" y="520" font-weight="bold">Where the image</text>
@@ -109,7 +109,7 @@
 
   <!-- Arrows: data flow -->
   <line x1="200" y1="325" x2="278" y2="325" stroke="#1f2328" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="239" y="315" text-anchor="middle" font-size="13" font-weight="bold">CSV</text>
+  <text x="222" y="315" text-anchor="middle" font-size="13" font-weight="bold">CSV</text>
 
   <line x1="440" y1="325" x2="528" y2="325" stroke="#1f2328" stroke-width="2" marker-end="url(#arrow)"/>
   <text x="485" y="300" text-anchor="middle" font-size="13" font-weight="bold">DataFrame</text>
@@ -121,13 +121,14 @@
   <text x="805" y="316" text-anchor="middle" font-size="13">clean, rejected</text>
 
   <line x1="990" y1="325" x2="1078" y2="325" stroke="#1f2328" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="1035" y="300" text-anchor="middle" font-size="13" font-weight="bold">CSV +</text>
-  <text x="1035" y="316" text-anchor="middle" font-size="13" font-weight="bold">JSON</text>
+  <text x="1050" y="300" text-anchor="middle" font-size="13" font-weight="bold">CSV +</text>
+  <text x="1050" y="316" text-anchor="middle" font-size="13" font-weight="bold">JSON</text>
 
   <polyline points="920,395 920,565 1058,565" fill="none" stroke="#57606a" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-grey)"/>
   <text x="908" y="490" text-anchor="end" font-size="13" font-weight="bold" fill="#57606a">summary docs</text>
   <text x="908" y="506" text-anchor="end" font-size="13" fill="#57606a">(optional, only if</text>
   <text x="908" y="522" text-anchor="end" font-size="13" fill="#57606a">MONGODB_ATLAS_URL set)</text>
 
-  <line x1="640" y1="615" x2="640" y2="443" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-grey)"/>
+  <line x1="640" y1="615" x2="640" y2="593" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-grey)"/>
+  <text x="650" y="608" font-size="12" fill="#57606a">read by pipeline.py</text>
 </svg>

@@ -38,6 +38,7 @@ docker run --rm -v "$(pwd)/data:/app/data:ro" -v "$(pwd)/output:/app/output" pen
 - `-v "$(pwd)/data:/app/data:ro"` mounts the input folder **read-only**.
 - `-v "$(pwd)/output:/app/output"` mounts the output folder, so the results **stay in `output/` on your computer** after the container exits.
 - In Windows PowerShell, write `${PWD}` instead of `$(pwd)`.
+- On Linux, the container runs as user `app` (uid 1000). If your user ID is not 1000 (check with `id -u`) and the run fails with `Permission denied` on `output/`, add `--user "$(id -u):$(id -g)"` after `docker run --rm`. Docker Desktop on macOS and Windows does not need this.
 
 The last line of the log looks like this:
 
@@ -56,7 +57,7 @@ pytest prints `PASSED` or `FAILED` for each test, and exits with status 1 if any
 **Run without building (GitHub Container Registry).** The image is also published for `linux/amd64` and `linux/arm64`:
 
 ```bash
-docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/helenbarrow/penguins-etl:1.0.0
+mkdir -p output && docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/helenbarrow/penguins-etl:1.0.0
 ```
 
 This uses the copy of the sample data inside the image, so no clone is needed: only an `output/` folder.
@@ -143,7 +144,7 @@ To work on the code without Docker, use [uv](https://docs.astral.sh/uv/): run `u
 
 ```
 ├── Dockerfile, .dockerignore     image definition (python:3.13-slim, uv 0.12.18, user app)
-├── pyproject.toml, uv.lock       dependencies: pandas, pymongo; dev group: pytest
+├── pyproject.toml, uv.lock       dependencies: pandas, numpy, pymongo; dev group: pytest
 ├── data/penguins.csv             sample input (344 rows)
 ├── src/penguins_etl/             extract.py, transform.py, load.py, database.py, pipeline.py
 ├── tests/                        test files and tests/fixtures/

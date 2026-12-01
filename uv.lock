@@ -166,6 +166,7 @@ name = "penguins-etl"
 version = "1.0.0"
 source = { editable = "." }
 dependencies = [
+    { name = "numpy" },
     { name = "pandas" },
     { name = "pymongo" },
 ]
@@ -177,6 +178,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "numpy", specifier = ">=2.0" },
     { name = "pandas", specifier = ">=2.2" },
     { name = "pymongo", specifier = ">=4.10" },
 ]

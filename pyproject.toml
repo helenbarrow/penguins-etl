@@ -4,6 +4,7 @@ version = "1.0.0"
 description = "Containerized ETL pipeline: average penguin body mass by species and island"
 requires-python = ">=3.13"
 dependencies = [
+    "numpy>=2.0",
     "pandas>=2.2",
     "pymongo>=4.10",
 ]
