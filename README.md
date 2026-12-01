@@ -155,10 +155,10 @@ To work on the code without Docker, use [uv](https://docs.astral.sh/uv/): run `u
 
 ## Extra credit
 
-- **Run metrics:** records read, rejected, duplicates removed, written, and the elapsed time, logged and saved in `output/run_metrics.json`.
-- **GitHub Container Registry:** `ghcr.io/helenbarrow/penguins-etl:1.0.0`, multi-platform; see the run command above.
-- **Database:** the summary is also loaded into MongoDB Atlas, with credentials read from environment variables (`.env.example`).
-- **Cloud execution:** the pipeline was run on an AWS EC2 instance.
+- **Run metrics:** records read, rejected, duplicates removed, written, and the elapsed time, logged and saved in `output/run_metrics.json` ([example](docs/evidence/run_metrics.json)).
+- **GitHub Container Registry:** the public image `ghcr.io/helenbarrow/penguins-etl:1.0.0`, for linux/amd64 and linux/arm64; see the run command above and [the registry record](docs/evidence/ghcr-image.txt).
+- **Database:** the summary is also loaded into MongoDB Atlas (`penguins.summary`, 5 documents), with credentials read from environment variables ([`.env.example`](.env.example)); see the [run log](docs/evidence/atlas-run.log) and the [documents read back](docs/evidence/atlas-documents.txt).
+- **Cloud execution:** the GHCR image ran on an AWS EC2 `t3.micro` (Amazon Linux 2023, x86_64), launched with [this user data](docs/ec2-user-data.sh); see the [run log with the saved output](docs/evidence/ec2/ec2-run.txt).
 
 The steps and the evidence for each are in [`docs/EXTRA_CREDIT.md`](docs/EXTRA_CREDIT.md).
 

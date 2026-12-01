@@ -1,0 +1,9 @@
+2026-12-01 19:55:36,107 INFO Summary by species and island:
+  species    island  penguin_count  avg_body_mass_kg  avg_flipper_length_mm
+   Adelie    Biscoe             44             3.710                  188.8
+   Adelie     Dream             56             3.688                  189.7
+   Adelie Torgersen             51             3.706                  191.2
+Chinstrap     Dream             68             3.733                  195.8
+   Gentoo    Biscoe            123             5.076                  217.2
+2026-12-01 19:55:36,107 INFO Read 344 records, rejected 2 {'missing body_mass_g': 2}, removed 0 duplicates, wrote 342 clean records and 5 summary rows to output/ in 2.259 s
+2026-12-01 19:55:36,107 INFO Saved 5 documents to MongoDB Atlas

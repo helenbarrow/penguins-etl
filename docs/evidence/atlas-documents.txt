@@ -1,0 +1,7 @@
+Read back at 2026-12-01T19:55:50+00:00
+Collection: penguins.summary  documents: 5
+{'_id': 'Adelie/Biscoe', 'species': 'Adelie', 'island': 'Biscoe', 'penguin_count': 44, 'avg_body_mass_kg': 3.71, 'avg_flipper_length_mm': 188.8, 'loaded_at': '2026-12-01T19:55:48'}
+{'_id': 'Adelie/Dream', 'species': 'Adelie', 'island': 'Dream', 'penguin_count': 56, 'avg_body_mass_kg': 3.688, 'avg_flipper_length_mm': 189.7, 'loaded_at': '2026-12-01T19:55:48'}
+{'_id': 'Adelie/Torgersen', 'species': 'Adelie', 'island': 'Torgersen', 'penguin_count': 51, 'avg_body_mass_kg': 3.706, 'avg_flipper_length_mm': 191.2, 'loaded_at': '2026-12-01T19:55:48'}
+{'_id': 'Chinstrap/Dream', 'species': 'Chinstrap', 'island': 'Dream', 'penguin_count': 68, 'avg_body_mass_kg': 3.733, 'avg_flipper_length_mm': 195.8, 'loaded_at': '2026-12-01T19:55:48'}
+{'_id': 'Gentoo/Biscoe', 'species': 'Gentoo', 'island': 'Biscoe', 'penguin_count': 123, 'avg_body_mass_kg': 5.076, 'avg_flipper_length_mm': 217.2, 'loaded_at': '2026-12-01T19:55:48'}

@@ -6,8 +6,8 @@ Extra credit is capped at 15 points, and this project covers all four options (4
 |---|---|---|
 | Run metrics (+5) | Built into the pipeline | `output/run_metrics.json`, `docs/evidence/run_metrics.json` |
 | GHCR image with a version tag (+5) | Done: `ghcr.io/helenbarrow/penguins-etl:1.0.0` is public, for linux/amd64 and linux/arm64; an anonymous pull and run was checked on 2026-12-01 | `docs/evidence/ghcr-image.txt`, the `docker run ghcr.io/...` command in the README |
-| Database load (+5) | Built in; needs your Atlas variables | `docs/evidence/atlas-run.log`, an Atlas screenshot |
-| Cloud execution on EC2 (+5) | Steps below | `docs/evidence/ec2/` (log, output, instance info, screenshot) |
+| Database load (+5) | Done: 5 documents in `penguins.summary` on MongoDB Atlas; a second run replaced them (still 5), on 2026-12-01 | `docs/evidence/atlas-run.log`, `docs/evidence/atlas-documents.txt` (read back from Atlas) |
+| Cloud execution on EC2 (+5) | Done: the GHCR image ran on `t3.micro` instance `i-08626f941a1be61b3` (Amazon Linux 2023, x86_64, us-east-1d) on 2026-12-01. The pipeline and all 31 tests passed, and the instance was then terminated | `docs/evidence/ec2/ec2-run.txt` (run log and saved files), `instance.json`, `console-output.txt` (raw) |
 
 The commands use `helenbarrow` as the GitHub user name, taken from your Lab 09 `Dockerfile`. If yours is different, change it here, in the README, and in the `LABEL` in the `Dockerfile`, always in lowercase.
 
@@ -101,7 +101,18 @@ If the run fails with `ServerSelectionTimeoutError`, Atlas could not be reached.
 
 ## 4. Run on an AWS EC2 instance
 
-This follows Class 09, Part 3 (Docker on an EC2 instance). In the Learner Lab:
+**How the evidence in `docs/evidence/ec2/` was made.** The instance was launched with the AWS CLI. Its user data, [`docs/ec2-user-data.sh`](ec2-user-data.sh), installs Docker at first boot, runs the public image `ghcr.io/helenbarrow/penguins-etl:1.0.0` with a host folder mounted at `/app/output`, runs the tests, and prints the instance metadata and the saved files to the serial console. No SSH key and no open inbound port were needed:
+
+```bash
+aws ec2 run-instances --image-id <AL2023 x86_64 AMI> --instance-type t3.micro --count 1 --user-data file://docs/ec2-user-data.sh --metadata-options HttpTokens=required --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=penguins-etl-run}]'
+```
+```bash
+aws ec2 get-console-output --instance-id <INSTANCE-ID> --latest --output text --query Output > docs/evidence/ec2/console-output.txt
+```
+
+The instance was terminated after the console output was saved.
+
+**Manual alternative with SSH**, following Class 09, Part 3 (Docker on an EC2 instance). In the Learner Lab:
 
 1. Launch an instance: **Amazon Linux 2023**, type `t3.micro`, your key pair (`vockey` / `labsuser.pem`), and a security group that allows SSH from **My IP**.
 2. Connect with SSH. Replace `<PUBLIC-IP>`:

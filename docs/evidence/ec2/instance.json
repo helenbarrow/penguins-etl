@@ -1,0 +1,16 @@
+{
+    "InstanceId": "i-08626f941a1be61b3",
+    "InstanceType": "t3.micro",
+    "ImageId": "ami-000d209a4fc9822c4",
+    "AvailabilityZone": "us-east-1d",
+    "LaunchTime": "2026-12-01T19:56:31.000Z",
+    "State": "running",
+    "Architecture": "x86_64",
+    "PlatformDetails": "Linux/UNIX",
+    "Tags": [
+        {
+            "Key": "Name",
+            "Value": "penguins-etl-run"
+        }
+    ]
+}

@@ -1,0 +1,76 @@
+=== PENGUINS-ETL EC2 RUN START ===
+Tue Dec  1 19:56:44 UTC 2026
+instance-id: i-08626f941a1be61b3
+instance-type: t3.micro
+placement/availability-zone: us-east-1d
+ami-id: ami-000d209a4fc9822c4
+cpu: x86_64
+PRETTY_NAME="Amazon Linux 2023.12.20261127"
+Installed:
+  container-selinux-4:2.245.0-1.amzn2023.noarch
+  containerd-2.3.7-1.amzn2023.0.4.x86_64
+  docker-25.0.18-1.amzn2023.0.4.x86_64
+  iptables-libs-1.8.8-3.amzn2023.0.2.x86_64
+  iptables-nft-1.8.8-3.amzn2023.0.2.x86_64
+  libcgroup-3.0-1.amzn2023.0.1.x86_64
+  libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64
+  libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64
+  libnftnl-1.2.2-2.amzn2023.0.2.x86_64
+  pigz-2.5-1.amzn2023.0.4.x86_64
+  runc-1.4.3-1.amzn2023.0.3.x86_64
+Docker version 25.0.14, build 0bab007
+--- docker run (pipeline)
+Unable to find image 'ghcr.io/helenbarrow/penguins-etl:1.0.0' locally
+1.0.0: Pulling from helenbarrow/penguins-etl
+Digest: sha256:a1d526e40ee0e1878499511b41a3ae55d40c72aaa7b2c43824db969ac6928329
+Status: Downloaded newer image for ghcr.io/helenbarrow/penguins-etl:1.0.0
+2026-12-01 19:58:02,333 INFO MONGODB_ATLAS_URL is not set: saving files only, skipping MongoDB Atlas
+2026-12-01 19:58:02,417 INFO Summary by species and island:
+  species    island  penguin_count  avg_body_mass_kg  avg_flipper_length_mm
+   Adelie    Biscoe             44             3.710                  188.8
+   Adelie     Dream             56             3.688                  189.7
+   Adelie Torgersen             51             3.706                  191.2
+Chinstrap     Dream             68             3.733                  195.8
+   Gentoo    Biscoe            123             5.076                  217.2
+2026-12-01 19:58:02,418 INFO Read 344 records, rejected 2 {'missing body_mass_g': 2}, removed 0 duplicates, wrote 342 clean records and 5 summary rows to output/ in 0.077 s
+pipeline exit code: 0
+--- saved output on the instance (host directory /home/ec2-user/penguins-etl/output)
+total 32
+-rw-r--r--. 1 ec2-user ec2-user 16732 Dec  1 19:58 penguins_clean.csv
+-rw-r--r--. 1 ec2-user ec2-user   188 Dec  1 19:58 rejected.csv
+-rw-r--r--. 1 ec2-user ec2-user   332 Dec  1 19:58 run_metrics.json
+-rw-r--r--. 1 ec2-user ec2-user   217 Dec  1 19:58 summary.csv
+--- output/summary.csv
+species,island,penguin_count,avg_body_mass_kg,avg_flipper_length_mm
+Adelie,Biscoe,44,3.71,188.8
+Adelie,Dream,56,3.688,189.7
+Adelie,Torgersen,51,3.706,191.2
+Chinstrap,Dream,68,3.733,195.8
+Gentoo,Biscoe,123,5.076,217.2
+--- output/rejected.csv
+species,island,bill_length_mm,bill_depth_mm,flipper_length_mm,body_mass_g,sex,year,reject_reason
+Adelie,Torgersen,,,,,,2007,missing body_mass_g
+Gentoo,Biscoe,,,,,,2009,missing body_mass_g
+--- output/run_metrics.json
+{
+  "input_file": "data/penguins.csv",
+  "started_at": "2026-12-01T19:58:02+00:00",
+  "records_read": 344,
+  "records_rejected": 2,
+  "rejected_by_reason": {
+    "missing body_mass_g": 2
+  },
+  "duplicates_removed": 0,
+  "records_written": 342,
+  "summary_rows": 5,
+  "mongodb_documents_written": null,
+  "elapsed_seconds": 0.077
+}
+--- output/penguins_clean.csv: 343 lines, first 3:
+species,island,bill_length_mm,bill_depth_mm,flipper_length_mm,body_mass_g,sex,year,body_mass_kg
+Adelie,Torgersen,39.1,18.7,181,3750,male,2007,3.75
+Adelie,Torgersen,39.5,17.4,186,3800,female,2007,3.8
+--- docker run (tests)
+============================== 31 passed in 3.06s ==============================
+tests exit code: 0
+=== PENGUINS-ETL EC2 RUN END ===

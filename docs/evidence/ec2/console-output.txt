@@ -1,0 +1,322 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[0m[35m[40m[2J[01;01H[=3h[2J[01;01H[0m[37m[40m  Booting `Amazon Linux (6.18.62-127.181.amzn2023.x86_64) 2023'
+
+[    2.927430] systemd[1]: Started systemd-journald.service - Journal Service.
+[    2.930981] fuse: init (API version 7.45)
+[    2.942860] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    2.944468] device-mapper: uevent: version 1.0.3
+[    2.945235] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    2.947108] loop: module loaded
+[    3.005006] systemd-journald[1122]: Received client request to flush runtime journal.
+[    3.287883] RPC: Registered named UNIX socket transport module.
+[    3.288591] RPC: Registered udp transport module.
+[    3.289223] RPC: Registered tcp transport module.
+[    3.289873] RPC: Registered tcp-with-tls transport module.
+[    3.290622] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    3.387043] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    3.397076] ACPI: button: Power Button [PWRF]
+[    3.397620] input: Sleep Button as /devices/platform/LNXSLPBN:00/input/input1
+[    3.399190] ena 0000:00:05.0: Elastic Network Adapter (ENA) v2.17.4g
+[    3.401284] ACPI: button: Sleep Button [SLPF]
+[    3.410540] ena 0000:00:05.0: ENA device version: 0.10
+[    3.411143] ena 0000:00:05.0: ENA controller version: 0.0.1 implementation version 1
+[    3.429438] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    3.430653] i8042: Warning: Keylock active
+[    3.432651] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    3.433224] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    3.492881] ena 0000:00:05.0: LLQ is not supported Fallback to host mode policy.
+[    3.505712] ena 0000:00:05.0: Elastic Network Adapter (ENA) found at mem 80400000, mac addr 0a:ff:d4:17:f8:89
+[    3.524699] ena 0000:00:05.0 ens5: renamed from eth0
+[    3.556855] nvme nvme0: using unchecked data buffer
+[    3.704693] zram_generator::config[1705]: zram0: system has too much memory (913MB), limit is 800MB, ignoring.
+[    5.759422] cloud-init[1862]: Cloud-init v. 22.2.2 running 'init' at Tue, 01 Dec 2026 19:56:41 +0000. Up 5.73 seconds.
+[    5.836651] cloud-init[1862]: ci-info: ++++++++++++++++++++++++++++++++++++++Net device info+++++++++++++++++++++++++++++++++++++++
+[    5.838576] cloud-init[1862]: ci-info: +--------+------+-----------------------------+---------------+--------+-------------------+
+[    5.840411] cloud-init[1862]: ci-info: | Device |  Up  |           Address           |      Mask     | Scope  |     Hw-Address    |
+[    5.842296] cloud-init[1862]: ci-info: +--------+------+-----------------------------+---------------+--------+-------------------+
+[    5.844051] cloud-init[1862]: ci-info: |  ens5  | True |         172.31.30.14        | 255.255.240.0 | global | 0a:ff:d4:17:f8:89 |
+[    5.845877] cloud-init[1862]: ci-info: |  ens5  | True | fe80::8ff:d4ff:fe17:f889/64 |       .       |  link  | 0a:ff:d4:17:f8:89 |
+[    5.847687] cloud-init[1862]: ci-info: |   lo   | True |          127.0.0.1          |   255.0.0.0   |  host  |         .         |
+[    5.849494] cloud-init[1862]: ci-info: |   lo   | True |           ::1/128           |       .       |  host  |         .         |
+[    5.851414] cloud-init[1862]: ci-info: +--------+------+-----------------------------+---------------+--------+-------------------+
+[    5.853231] cloud-init[1862]: ci-info: ++++++++++++++++++++++++++++++Route IPv4 info++++++++++++++++++++++++++++++
+[    5.854892] cloud-init[1862]: ci-info: +-------+-------------+-------------+-----------------+-----------+-------+
+[    5.856457] cloud-init[1862]: ci-info: | Route | Destination |   Gateway   |     Genmask     | Interface | Flags |
+[    5.858038] cloud-init[1862]: ci-info: +-------+-------------+-------------+-----------------+-----------+-------+
+[    5.859626] cloud-init[1862]: ci-info: |   0   |   0.0.0.0   | 172.31.16.1 |     0.0.0.0     |    ens5   |   UG  |
+[    5.861261] cloud-init[1862]: ci-info: |   1   |  172.31.0.2 | 172.31.16.1 | 255.255.255.255 |    ens5   |  UGH  |
+[    5.862934] cloud-init[1862]: ci-info: |   2   | 172.31.16.0 |   0.0.0.0   |  255.255.240.0  |    ens5   |   U   |
+[    5.864537] cloud-init[1862]: ci-info: |   3   | 172.31.16.1 |   0.0.0.0   | 255.255.255.255 |    ens5   |   UH  |
+[    5.866179] cloud-init[1862]: ci-info: +-------+-------------+-------------+-----------------+-----------+-------+
+[    5.867787] cloud-init[1862]: ci-info: +++++++++++++++++++Route IPv6 info+++++++++++++++++++
+[    5.869166] cloud-init[1862]: ci-info: +-------+-------------+---------+-----------+-------+
+[    5.870515] cloud-init[1862]: ci-info: | Route | Destination | Gateway | Interface | Flags |
+[    5.871900] cloud-init[1862]: ci-info: +-------+-------------+---------+-----------+-------+
+[    5.873211] cloud-init[1862]: ci-info: |   0   |  fe80::/64  |    ::   |    ens5   |   U   |
+[    5.874575] cloud-init[1862]: ci-info: |   2   |    local    |    ::   |    ens5   |   U   |
+[    5.875897] cloud-init[1862]: ci-info: |   3   |  multicast  |    ::   |    ens5   |   U   |
+[    5.877229] cloud-init[1862]: ci-info: +-------+-------------+---------+-----------+-------+
+[    6.651280] cloud-init[1862]: Generating public/private ed25519 key pair.
+[    6.652690] cloud-init[1862]: Your identification has been saved in /etc/ssh/ssh_host_ed25519_key
+[    6.654358] cloud-init[1862]: Your public key has been saved in /etc/ssh/ssh_host_ed25519_key.pub
+[    6.655968] cloud-init[1862]: The key fingerprint is:
+[    6.656926] cloud-init[1862]: SHA256:I48yI19QxDfMYslj8mrIxXe2C/abUSB7de1ennuVNRg root@ip-172-31-30-14.ec2.internal
+[    6.658780] cloud-init[1862]: The key's randomart image is:
+[    6.659793] cloud-init[1862]: +--[ED25519 256]--+
+[    6.660708] cloud-init[1862]: |     o.+         |
+[    6.661640] cloud-init[1862]: |    ..O =    E   |
+[    6.662514] cloud-init[1862]: |   . =o+... . +  |
+[    6.663386] cloud-init[1862]: |    o.oooo . o ..|
+[    6.664294] cloud-init[1862]: | . o.oooS..   . =|
+[    6.665166] cloud-init[1862]: |  o o.o=.o   . +o|
+[    6.666079] cloud-init[1862]: |  ..+.ooo.    ..o|
+[    6.666978] cloud-init[1862]: |   o =  oo      o|
+[    6.667865] cloud-init[1862]: |    .   o.     ..|
+[    6.668747] cloud-init[1862]: +----[SHA256]-----+
+[    6.669631] cloud-init[1862]: Generating public/private ecdsa key pair.
+[    6.670894] cloud-init[1862]: Your identification has been saved in /etc/ssh/ssh_host_ecdsa_key
+[    6.672396] cloud-init[1862]: Your public key has been saved in /etc/ssh/ssh_host_ecdsa_key.pub
+[    6.673919] cloud-init[1862]: The key fingerprint is:
+[    6.674848] cloud-init[1862]: SHA256:FY4P3ZmdJiQZAnOl+q1Wxqq88yWmNc3zlfTUkhABFO4 root@ip-172-31-30-14.ec2.internal
+[    6.676616] cloud-init[1862]: The key's randomart image is:
+[    6.677628] cloud-init[1862]: +---[ECDSA 256]---+
+[    6.678519] cloud-init[1862]: |      o.ooO=+.   |
+[    6.679394] cloud-init[1862]: |       o B.= = . |
+[    6.680301] cloud-init[1862]: |        + = * +  |
+[    6.681234] cloud-init[1862]: |       . =   + ..|
+[    6.682143] cloud-init[1862]: |      . S.E   + o|
+[    6.683027] cloud-init[1862]: |       . ++  . = |
+[    6.683896] cloud-init[1862]: |        *+*   o .|
+[    6.684819] cloud-init[1862]: |     ..+o= o .   |
+[    6.685717] cloud-init[1862]: |      =*o   .    |
+[    6.686618] cloud-init[1862]: +----[SHA256]-----+
+[    7.147202] cloud-init[1946]: Cloud-init v. 22.2.2 running 'modules:config' at Tue, 01 Dec 2026 19:56:43 +0000. Up 7.07 seconds.
+2026/12/01 19:56:43Z: SSM Agent unable to acquire credentials: <error>no valid credentials could be retrieved for ec2 identity. Default Host Management Err: error calling RequestManagedInstanceRoleToken: operation error SSM: RequestManagedInstanceRoleToken, https response error StatusCode: 400, RequestID: fdb1f133-f07c-4f80-b7f7-4a3e7ee16704, api error AccessDeniedException: Systems Manager's instance management role is not configured for account: 200196476543</error>
+[    7.722348] cloud-init[1961]: Cloud-init v. 22.2.2 running 'modules:final' at Tue, 01 Dec 2026 19:56:43 +0000. Up 7.67 seconds.
+=== PENGUINS-ETL EC2 RUN START ===
+[    7.798778] cloud-init[1961]: === PENGUINS-ETL EC2 RUN START ===
+Tue Dec  1 19:56:44 UTC 2026
+[    7.801398] cloud-init[1961]: Tue Dec  1 19:56:44 UTC 2026
+instance-id: i-08626f941a1be61b3
+[    7.815176] cloud-init[1961]: instance-id: i-08626f941a1be61b3
+instance-type: t3.micro
+[    7.821293] cloud-init[1961]: instance-type: t3.micro
+placement/availability-zone: us-east-1d
+[    7.828029] cloud-init[1961]: placement/availability-zone: us-east-1d
+[    7.835154] cloud-init[1961]: ami-id: ami-000d209a4fc9822c4
+ami-id: ami-000d209a4fc9822c4
+cpu: x86_64
+[    7.837633] cloud-init[1961]: cpu: x86_64
+PRETTY_NAME="Amazon Linux 2023.12.20261127"
+[    7.840175] cloud-init[1961]: PRETTY_NAME="Amazon Linux 2023.12.20261127"
+
+Amazon Linux 2023.12.20261127
+Kernel 6.18.62-127.181.amzn2023.x86_64 on an x86_64 (-)
+
+ip-172-31-30-14 login: [   48.754033] SELinux:  Permission firmware_load in class system not defined in policy.
+[   48.754997] SELinux:  Permission kexec_image_load in class system not defined in policy.
+[   48.756100] SELinux:  Permission kexec_initramfs_load in class system not defined in policy.
+[   48.757241] SELinux:  Permission policy_load in class system not defined in policy.
+[   48.758289] SELinux:  Permission x509_certificate_load in class system not defined in policy.
+[   48.759462] SELinux:  Permission watch_mountns in class file not defined in policy.
+[   48.760487] SELinux:  Permission watch_mountns in class dir not defined in policy.
+[   48.761520] SELinux:  Permission watch_mountns in class lnk_file not defined in policy.
+[   48.762637] SELinux:  Permission watch_mountns in class chr_file not defined in policy.
+[   48.763700] SELinux:  Permission watch_mountns in class blk_file not defined in policy.
+[   48.764789] SELinux:  Permission watch_mountns in class sock_file not defined in policy.
+[   48.765883] SELinux:  Permission watch_mountns in class fifo_file not defined in policy.
+[   48.766995] SELinux:  Permission nlmsg in class netlink_route_socket not defined in policy.
+[   48.768117] SELinux:  Permission nlmsg in class netlink_tcpdiag_socket not defined in policy.
+[   48.769273] SELinux:  Permission nlmsg in class netlink_xfrm_socket not defined in policy.
+[   48.770406] SELinux:  Permission nlmsg in class netlink_audit_socket not defined in policy.
+[   48.771575] SELinux:  Permission watch_mountns in class anon_inode not defined in policy.
+[   48.772669] SELinux:  Permission allowed in class io_uring not defined in policy.
+[   48.773669] SELinux:  Class user_namespace not defined in policy.
+[   48.774491] SELinux: the above unknown classes and permissions will be allowed
+[   48.775564] SELinux:  Converting 327 SID table entries...
+[   48.782082] SELinux:  policy capability network_peer_controls=1
+[   48.782796] SELinux:  policy capability open_perms=1
+[   48.783440] SELinux:  policy capability extended_socket_class=1
+[   48.784237] SELinux:  policy capability always_check_network=0
+[   48.785034] SELinux:  policy capability cgroup_seclabel=1
+[   48.785768] SELinux:  policy capability nnp_nosuid_transition=1
+[   48.786565] SELinux:  policy capability genfs_seclabel_symlinks=1
+[   48.787396] SELinux:  policy capability ioctl_skip_cloexec=0
+[   48.788161] SELinux:  policy capability userspace_initial_context=0
+[   48.789021] SELinux:  policy capability netlink_xperm=0
+[   48.789725] SELinux:  policy capability netif_wildcard=0
+[   48.790450] SELinux:  policy capability genfs_seclabel_wildcard=0
+[   48.791282] SELinux:  policy capability functionfs_seclabel=0
+[   68.166615] zram_generator::config[3103]: zram0: system has too much memory (913MB), limit is 800MB, ignoring.
+[   69.567622] cloud-init[1961]: Installed:
+[   69.568045] cloud-init[1961]:   container-selinux-4:2.245.0-1.amzn2023.noarch
+[   69.569042] cloud-init[1961]:   containerd-2.3.7-1.amzn2023.0.4.x86_64
+[   69.569153] cloud-init[1961]:   docker-25.0.18-1.amzn2023.0.4.x86_64
+[   69.569398] cloud-init[1961]:   iptables-libs-1.8.8-3.amzn2023.0.2.x86_64
+[   69.569609] cloud-init[1961]:   iptables-nft-1.8.8-3.amzn2023.0.2.x86_64
+[   69.569825] cloud-init[1961]:   libcgroup-3.0-1.amzn2023.0.1.x86_64
+[   69.571383] cloud-init[1961]:   libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64
+[   69.571575] cloud-init[1961]:   libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64
+[   69.571798] cloud-init[1961]:   libnftnl-1.2.2-2.amzn2023.0.2.x86_64
+[   69.572025] cloud-init[1961]:   pigz-2.5-1.amzn2023.0.4.x86_64
+[   69.572245] cloud-init[1961]:   runc-1.4.3-1.amzn2023.0.3.x86_64
+[   69.572488] cloud-init[1961]: tee: /dev/ttyS0: Input/output error
+[   70.698887] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[   70.705937] Bridge firewalling registered
+[   70.927905] Initializing XFRM netlink socket
+[   71.228283] cloud-init[1961]: Docker version 25.0.14, build 0bab007
+[   71.235928] cloud-init[1961]: --- docker run (pipeline)
+[   71.254419] cloud-init[1961]: Unable to find image 'ghcr.io/helenbarrow/penguins-etl:1.0.0' locally
+[   71.579378] cloud-init[1961]: 1.0.0: Pulling from helenbarrow/penguins-etl
+[   71.640951] cloud-init[1961]: 40748add9f4f: Pulling fs layer
+[   71.642901] cloud-init[1961]: 0a69011ed158: Pulling fs layer
+[   71.643046] cloud-init[1961]: 3b257888febe: Pulling fs layer
+[   71.643481] cloud-init[1961]: c088b11f575c: Pulling fs layer
+[   71.643694] cloud-init[1961]: 4da13acd68e2: Pulling fs layer
+[   71.644127] cloud-init[1961]: 5c66afd3ed64: Pulling fs layer
+[   71.644353] cloud-init[1961]: a96af3ecf6fd: Pulling fs layer
+[   71.644568] cloud-init[1961]: 4c04483b6bcc: Pulling fs layer
+[   71.644789] cloud-init[1961]: 20d2ed799c20: Pulling fs layer
+[   71.645027] cloud-init[1961]: 8d1e95d41a0f: Pulling fs layer
+[   71.645249] cloud-init[1961]: 57bb5e8e11ad: Pulling fs layer
+[   71.645472] cloud-init[1961]: 12d71576461d: Pulling fs layer
+[   71.645688] cloud-init[1961]: 3131936e1f8c: Pulling fs layer
+[   71.645904] cloud-init[1961]: c088b11f575c: Waiting
+[   71.646122] cloud-init[1961]: 4da13acd68e2: Waiting
+[   71.646338] cloud-init[1961]: 5c66afd3ed64: Waiting
+[   71.646562] cloud-init[1961]: a96af3ecf6fd: Waiting
+[   71.646778] cloud-init[1961]: 4c04483b6bcc: Waiting
+[   71.646995] cloud-init[1961]: 20d2ed799c20: Waiting
+[   71.647211] cloud-init[1961]: 8d1e95d41a0f: Waiting
+[   71.647431] cloud-init[1961]: 57bb5e8e11ad: Waiting
+[   71.647649] cloud-init[1961]: 12d71576461d: Waiting
+[   71.647867] cloud-init[1961]: 3131936e1f8c: Waiting
+[   71.748844] cloud-init[1961]: 0a69011ed158: Verifying Checksum
+[   71.749442] cloud-init[1961]: 0a69011ed158: Download complete
+[   71.853651] cloud-init[1961]: 3b257888febe: Verifying Checksum
+[   71.853925] cloud-init[1961]: 3b257888febe: Download complete
+[   71.873721] cloud-init[1961]: c088b11f575c: Verifying Checksum
+[   71.873910] cloud-init[1961]: c088b11f575c: Download complete
+[   72.013046] cloud-init[1961]: 40748add9f4f: Verifying Checksum
+[   72.013289] cloud-init[1961]: 40748add9f4f: Download complete
+[   72.022627] cloud-init[1961]: 5c66afd3ed64: Verifying Checksum
+[   72.022843] cloud-init[1961]: 5c66afd3ed64: Download complete
+[   72.160835] cloud-init[1961]: a96af3ecf6fd: Verifying Checksum
+[   72.161086] cloud-init[1961]: a96af3ecf6fd: Download complete
+[   72.226755] cloud-init[1961]: 4c04483b6bcc: Verifying Checksum
+[   72.228612] cloud-init[1961]: 4c04483b6bcc: Download complete
+[   72.277867] cloud-init[1961]: 4da13acd68e2: Verifying Checksum
+[   72.278040] cloud-init[1961]: 4da13acd68e2: Download complete
+[   72.357712] cloud-init[1961]: 8d1e95d41a0f: Verifying Checksum
+[   72.357883] cloud-init[1961]: 8d1e95d41a0f: Download complete
+[   72.387301] cloud-init[1961]: 57bb5e8e11ad: Verifying Checksum
+[   72.387651] cloud-init[1961]: 57bb5e8e11ad: Download complete
+[   72.480435] cloud-init[1961]: 12d71576461d: Verifying Checksum
+[   72.480778] cloud-init[1961]: 12d71576461d: Download complete
+[   72.511616] cloud-init[1961]: 3131936e1f8c: Verifying Checksum
+[   72.512305] cloud-init[1961]: 3131936e1f8c: Download complete
+[   72.773600] cloud-init[1961]: 20d2ed799c20: Verifying Checksum
+[   72.774865] cloud-init[1961]: 20d2ed799c20: Download complete
+[   74.457109] cloud-init[1961]: 40748add9f4f: Pull complete
+[   74.655174] cloud-init[1961]: 0a69011ed158: Pull complete
+[   75.781970] cloud-init[1961]: 3b257888febe: Pull complete
+[   75.820523] cloud-init[1961]: c088b11f575c: Pull complete
+[   76.621346] cloud-init[1961]: 4da13acd68e2: Pull complete
+[   76.642253] cloud-init[1961]: 5c66afd3ed64: Pull complete
+[   76.669442] cloud-init[1961]: a96af3ecf6fd: Pull complete
+[   76.686892] cloud-init[1961]: 4c04483b6bcc: Pull complete
+[   79.537319] cloud-init[1961]: 20d2ed799c20: Pull complete
+[   79.563857] cloud-init[1961]: 8d1e95d41a0f: Pull complete
+[   79.590415] cloud-init[1961]: 57bb5e8e11ad: Pull complete
+[   79.617185] cloud-init[1961]: 12d71576461d: Pull complete
+[   79.649292] cloud-init[1961]: 3131936e1f8c: Pull complete
+[   79.670904] cloud-init[1961]: Digest: sha256:a1d526e40ee0e1878499511b41a3ae55d40c72aaa7b2c43824db969ac6928329
+[   79.677260] cloud-init[1961]: Status: Downloaded newer image for ghcr.io/helenbarrow/penguins-etl:1.0.0
+[   79.836546] docker0: port 1(vethfc064f3) entered blocking state
+[   79.837266] docker0: port 1(vethfc064f3) entered disabled state
+[   79.838058] vethfc064f3: entered allmulticast mode
+[   79.838760] vethfc064f3: entered promiscuous mode
+[   80.243357] eth0: renamed from veth5c68b52
+[   80.244751] docker0: port 1(vethfc064f3) entered blocking state
+[   80.245450] docker0: port 1(vethfc064f3) entered forwarding state
+[   84.984418] cloud-init[1961]: 2026-12-01 19:58:02,333 INFO MONGODB_ATLAS_URL is not set: saving files only, skipping MongoDB Atlas
+[   85.066961] cloud-init[1961]: 2026-12-01 19:58:02,417 INFO Summary by species and island:
+[   85.067162] cloud-init[1961]:   species    island  penguin_count  avg_body_mass_kg  avg_flipper_length_mm
+[   85.067362] cloud-init[1961]:    Adelie    Biscoe             44             3.710                  188.8
+[   85.067574] cloud-init[1961]:    Adelie     Dream             56             3.688                  189.7
+[   85.067796] cloud-init[1961]:    Adelie Torgersen             51             3.706                  191.2
+[   85.068039] cloud-init[1961]: Chinstrap     Dream             68             3.733                  195.8
+[   85.068262] cloud-init[1961]:    Gentoo    Biscoe            123             5.076                  217.2
+[   85.068514] cloud-init[1961]: 2026-12-01 19:58:02,418 INFO Read 344 records, rejected 2 {'missing body_mass_g': 2}, removed 0 duplicates, wrote 342 clean records and 5 summary rows to output/ in 0.077 s
+[   85.362617] docker0: port 1(vethfc064f3) entered disabled state
+[   85.363687] veth5c68b52: renamed from eth0
+[   85.407921] docker0: port 1(vethfc064f3) entered disabled state
+[   85.409984] vethfc064f3 (unregistering): left allmulticast mode
+[   85.410686] vethfc064f3 (unregistering): left promiscuous mode
+[   85.411497] docker0: port 1(vethfc064f3) entered disabled state
+[   85.492534] cloud-init[1961]: pipeline exit code: 0
+[   85.494333] cloud-init[1961]: --- saved output on the instance (host directory /home/ec2-user/penguins-etl/output)
+[   85.499897] cloud-init[1961]: total 32
+[   85.500925] cloud-init[1961]: -rw-r--r--. 1 ec2-user ec2-user 16732 Dec  1 19:58 penguins_clean.csv
+[   85.502303] cloud-init[1961]: -rw-r--r--. 1 ec2-user ec2-user   188 Dec  1 19:58 rejected.csv
+[   85.502441] cloud-init[1961]: -rw-r--r--. 1 ec2-user ec2-user   332 Dec  1 19:58 run_metrics.json
+[   85.502629] cloud-init[1961]: -rw-r--r--. 1 ec2-user ec2-user   217 Dec  1 19:58 summary.csv
+[   85.502862] cloud-init[1961]: --- output/summary.csv
+[   85.503401] cloud-init[1961]: species,island,penguin_count,avg_body_mass_kg,avg_flipper_length_mm
+[   85.503508] cloud-init[1961]: Adelie,Biscoe,44,3.71,188.8
+[   85.503706] cloud-init[1961]: Adelie,Dream,56,3.688,189.7
+[   85.503922] cloud-init[1961]: Adelie,Torgersen,51,3.706,191.2
+[   85.504992] cloud-init[1961]: Chinstrap,Dream,68,3.733,195.8
+[   85.505233] cloud-init[1961]: Gentoo,Biscoe,123,5.076,217.2
+[   85.505447] cloud-init[1961]: --- output/rejected.csv
+[   85.507091] cloud-init[1961]: species,island,bill_length_mm,bill_depth_mm,flipper_length_mm,body_mass_g,sex,year,reject_reason
+[   85.507764] cloud-init[1961]: Adelie,Torgersen,,,,,,2007,missing body_mass_g
+[   85.507887] cloud-init[1961]: Gentoo,Biscoe,,,,,,2009,missing body_mass_g
+[   85.508119] cloud-init[1961]: --- output/run_metrics.json
+[   85.508308] cloud-init[1961]: {
+[   85.508526] cloud-init[1961]:   "input_file": "data/penguins.csv",
+[   85.508755] cloud-init[1961]:   "started_at": "2026-12-01T19:58:02+00:00",
+[   85.508974] cloud-init[1961]:   "records_read": 344,
+[   85.509194] cloud-init[1961]:   "records_rejected": 2,
+[   85.509414] cloud-init[1961]:   "rejected_by_reason": {
+[   85.509631] cloud-init[1961]:     "missing body_mass_g": 2
+[   85.509847] cloud-init[1961]:   },
+[   85.510747] cloud-init[1961]:   "duplicates_removed": 0,
+[   85.510943] cloud-init[1961]:   "records_written": 342,
+[   85.511162] cloud-init[1961]:   "summary_rows": 5,
+[   85.511613] cloud-init[1961]:   "mongodb_documents_written": null,
+[   85.511824] cloud-init[1961]:   "elapsed_seconds": 0.077
+[   85.512045] cloud-init[1961]: }
+[   85.513840] cloud-init[1961]: --- output/penguins_clean.csv: 343 lines, first 3:
+[   85.516243] cloud-init[1961]: species,island,bill_length_mm,bill_depth_mm,flipper_length_mm,body_mass_g,sex,year,body_mass_kg
+[   85.516418] cloud-init[1961]: Adelie,Torgersen,39.1,18.7,181,3750,male,2007,3.75
+[   85.516619] cloud-init[1961]: Adelie,Torgersen,39.5,17.4,186,3800,female,2007,3.8
+[   85.517807] cloud-init[1961]: --- docker run (tests)
+[   85.616949] docker0: port 1(veth77d1913) entered blocking state
+[   85.617655] docker0: port 1(veth77d1913) entered disabled state
+[   85.618473] veth77d1913: entered allmulticast mode
+[   85.620759] veth77d1913: entered promiscuous mode
+[   85.823227] eth0: renamed from veth56fe7f5
+[   85.824594] docker0: port 1(veth77d1913) entered blocking state
+[   85.825286] docker0: port 1(veth77d1913) entered forwarding state
+[   90.722188] docker0: port 1(veth77d1913) entered disabled state
+[   90.722960] veth56fe7f5: renamed from eth0
+[   90.757906] docker0: port 1(veth77d1913) entered disabled state
+[   90.760347] veth77d1913 (unregistering): left allmulticast mode
+[   90.761060] veth77d1913 (unregistering): left promiscuous mode
+[   90.761860] docker0: port 1(veth77d1913) entered disabled state
+[   90.848109] cloud-init[1961]: ============================== 31 passed in 3.06s ==============================
+[   90.848987] cloud-init[1961]: tests exit code: 0
+[   90.849129] cloud-init[1961]: === PENGUINS-ETL EC2 RUN END ===
+ci-info: no authorized SSH keys fingerprints found for user ec2-user.
+<14>Dec  1 19:58:08 cloud-init: #############################################################
+<14>Dec  1 19:58:08 cloud-init: -----BEGIN SSH HOST KEY FINGERPRINTS-----
+<14>Dec  1 19:58:08 cloud-init: 256 SHA256:FY4P3ZmdJiQZAnOl+q1Wxqq88yWmNc3zlfTUkhABFO4 root@ip-172-31-30-14.ec2.internal (ECDSA)
+<14>Dec  1 19:58:08 cloud-init: 256 SHA256:I48yI19QxDfMYslj8mrIxXe2C/abUSB7de1ennuVNRg root@ip-172-31-30-14.ec2.internal (ED25519)
+<14>Dec  1 19:58:08 cloud-init: -----END SSH HOST KEY FINGERPRINTS-----
+<14>Dec  1 19:58:08 cloud-init: #############################################################
+-----BEGIN SSH HOST KEY KEYS-----
+ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBHs2GSt2GIQK3eVdZAcCzDZFZLaGOAedG/bv18LNPEJRZ7IWoWT2nd2uzvSWKXwWvfoaBLp8fWzA/Wq2Aob6/2M= root@ip-172-31-30-14.ec2.internal
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICNxsultNPFIKLqokQfet/wQlkJZ+6igL4BfSgknKM30 root@ip-172-31-30-14.ec2.internal
+-----END SSH HOST KEY KEYS-----
+[   90.947862] cloud-init[1961]: Cloud-init v. 22.2.2 finished at Tue, 01 Dec 2026 19:58:08 +0000. Datasource DataSourceEc2.  Up 90.93 seconds
+
