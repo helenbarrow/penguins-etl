@@ -1,0 +1,27 @@
+[project]
+name = "penguins-etl"
+version = "1.0.0"
+description = "Containerized ETL pipeline: average penguin body mass by species and island"
+requires-python = ">=3.13"
+dependencies = [
+    "pandas>=2.2",
+    "pymongo>=4.10",
+]
+
+[dependency-groups]
+# pytest is installed in the image too, so the tests can run inside the container.
+dev = [
+    "pytest>=8.3",
+]
+
+[project.scripts]
+penguins-etl = "penguins_etl.pipeline:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v -p no:cacheprovider"

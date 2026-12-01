@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="700" fill="#ffffff"/>
+
+  <text x="640" y="40" text-anchor="middle" font-size="22" font-weight="bold">penguins-etl: containerized ETL pipeline</text>
+
+  <!-- Container boundary -->
+  <rect x="250" y="80" width="770" height="510" rx="14" fill="#f3f7fb" stroke="#57606a" stroke-width="2" stroke-dasharray="9 6"/>
+  <text x="635" y="108" text-anchor="middle" font-size="16" font-weight="bold">Docker container: image penguins-etl:1.0.0</text>
+  <text x="635" y="128" text-anchor="middle" fill="#57606a">python:3.13-slim, runs as non-root user app, working directory /app</text>
+
+  <!-- Orchestrator -->
+  <rect x="280" y="145" width="710" height="44" rx="8" fill="#eaeef2" stroke="#57606a"/>
+  <text x="635" y="166" text-anchor="middle" font-weight="bold">pipeline.py  (python -m penguins_etl.pipeline)</text>
+  <text x="635" y="183" text-anchor="middle" fill="#57606a">runs extract → transform → load once, times the run, writes run_metrics.json</text>
+
+  <!-- Input on host -->
+  <rect x="20" y="255" width="180" height="140" rx="10" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="110" y="282" text-anchor="middle" font-size="16" font-weight="bold">Sample input</text>
+  <text x="110" y="306" text-anchor="middle">data/penguins.csv</text>
+  <text x="110" y="328" text-anchor="middle" fill="#57606a">CSV, comma-separated</text>
+  <text x="110" y="348" text-anchor="middle" fill="#57606a">344 rows, 8 columns</text>
+  <text x="110" y="368" text-anchor="middle" fill="#57606a">missing values = NA</text>
+  <text x="110" y="420" text-anchor="middle" font-weight="bold">Host directory data/</text>
+  <text x="110" y="440" text-anchor="middle" fill="#57606a">mounted read-only</text>
+  <text x="110" y="458" text-anchor="middle" fill="#57606a">at /app/data</text>
+
+  <!-- Extract -->
+  <rect x="280" y="255" width="160" height="140" rx="10" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="360" y="282" text-anchor="middle" font-size="16" font-weight="bold">Extract</text>
+  <text x="360" y="302" text-anchor="middle" fill="#57606a">extract.py</text>
+  <text x="360" y="328" text-anchor="middle">read CSV, every</text>
+  <text x="360" y="346" text-anchor="middle">column as text</text>
+  <text x="360" y="370" text-anchor="middle">check the 8</text>
+  <text x="360" y="388" text-anchor="middle">required columns</text>
+
+  <!-- Transform -->
+  <rect x="530" y="215" width="230" height="225" rx="10" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="645" y="242" text-anchor="middle" font-size="16" font-weight="bold">Transform</text>
+  <text x="645" y="262" text-anchor="middle" fill="#57606a">transform.py</text>
+  <text x="548" y="290">1. standardize: trim, fix case,</text>
+  <text x="566" y="308">NA / blank → missing</text>
+  <text x="548" y="330">2. reject rows: missing group,</text>
+  <text x="566" y="348">missing / non-numeric /</text>
+  <text x="566" y="366">out-of-range body_mass_g</text>
+  <text x="548" y="388">3. convert types  4. dedupe</text>
+  <text x="548" y="410">5. add body_mass_kg</text>
+  <text x="548" y="430">6. summarize by species, island</text>
+
+  <!-- Load -->
+  <rect x="850" y="255" width="140" height="140" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+  <text x="920" y="282" text-anchor="middle" font-size="16" font-weight="bold">Load</text>
+  <text x="920" y="302" text-anchor="middle" fill="#57606a">load.py</text>
+  <text x="920" y="326" text-anchor="middle">write 3 CSV files</text>
+  <text x="920" y="344" text-anchor="middle">and 1 JSON file</text>
+  <text x="920" y="368" text-anchor="middle" fill="#57606a">database.py</text>
+  <text x="920" y="386" text-anchor="middle">upsert summary</text>
+
+  <!-- Tests -->
+  <rect x="280" y="470" width="220" height="95" rx="10" fill="#ffffff" stroke="#57606a" stroke-dasharray="5 4"/>
+  <text x="390" y="494" text-anchor="middle" font-weight="bold">Tests (same image)</text>
+  <text x="390" y="516" text-anchor="middle" fill="#57606a">pytest replaces the default</text>
+  <text x="390" y="534" text-anchor="middle" fill="#57606a">command; runs tests/ on the</text>
+  <text x="390" y="552" text-anchor="middle" fill="#57606a">8-row tests/fixtures sample</text>
+
+  <!-- Output on host -->
+  <rect x="1080" y="235" width="180" height="180" rx="10" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="1170" y="262" text-anchor="middle" font-size="16" font-weight="bold">Saved output</text>
+  <text x="1170" y="290" text-anchor="middle">summary.csv</text>
+  <text x="1170" y="312" text-anchor="middle">penguins_clean.csv</text>
+  <text x="1170" y="334" text-anchor="middle">rejected.csv</text>
+  <text x="1170" y="356" text-anchor="middle">run_metrics.json</text>
+  <text x="1170" y="388" text-anchor="middle" fill="#57606a">5 summary rows,</text>
+  <text x="1170" y="406" text-anchor="middle" fill="#57606a">342 clean, 2 rejected</text>
+  <text x="1170" y="440" text-anchor="middle" font-weight="bold">Host directory output/</text>
+  <text x="1170" y="460" text-anchor="middle" fill="#57606a">mounted at /app/output;</text>
+  <text x="1170" y="478" text-anchor="middle" fill="#57606a">files persist after the</text>
+  <text x="1170" y="496" text-anchor="middle" fill="#57606a">container exits</text>
+
+  <!-- External service: MongoDB Atlas -->
+  <rect x="1060" y="545" width="200" height="90" rx="10" fill="#ffffff" stroke="#57606a" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="1160" y="570" text-anchor="middle" font-size="16" font-weight="bold">MongoDB Atlas</text>
+  <text x="1160" y="590" text-anchor="middle" fill="#57606a">external service (cloud)</text>
+  <text x="1160" y="610" text-anchor="middle">penguins.summary</text>
+  <text x="1160" y="626" text-anchor="middle" fill="#57606a">5 documents</text>
+
+  <!-- Run-time configuration -->
+  <rect x="530" y="615" width="470" height="62" rx="10" fill="#ffffff" stroke="#57606a" stroke-dasharray="5 4"/>
+  <text x="765" y="640" text-anchor="middle" font-weight="bold">Run-time configuration (environment variables, docker run -e)</text>
+  <text x="765" y="660" text-anchor="middle" fill="#57606a">INPUT_PATH, OUTPUT_DIR, MONGODB_ATLAS_URL / _USER / _PWD: never in the image</text>
+
+  <!-- Image source -->
+  <text x="20" y="520" font-weight="bold">Where the image</text>
+  <text x="20" y="538" font-weight="bold">comes from</text>
+  <text x="20" y="562" fill="#57606a">docker build (Dockerfile,</text>
+  <text x="20" y="580" fill="#57606a">uv.lock), or docker pull</text>
+  <text x="20" y="598" fill="#57606a">ghcr.io/helenbarrow/</text>
+  <text x="20" y="616" fill="#57606a">penguins-etl:1.0.0</text>
+  <text x="20" y="642" fill="#57606a">Runs on a laptop or</text>
+  <text x="20" y="660" fill="#57606a">an AWS EC2 instance</text>
+
+  <!-- Arrows: data flow -->
+  <line x1="200" y1="325" x2="278" y2="325" stroke="#1f2328" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="239" y="315" text-anchor="middle" font-size="13" font-weight="bold">CSV</text>
+
+  <line x1="440" y1="325" x2="528" y2="325" stroke="#1f2328" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="485" y="300" text-anchor="middle" font-size="13" font-weight="bold">DataFrame</text>
+  <text x="485" y="316" text-anchor="middle" font-size="13">344 rows, text</text>
+
+  <line x1="760" y1="325" x2="848" y2="325" stroke="#1f2328" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="805" y="284" text-anchor="middle" font-size="13" font-weight="bold">DataFrames</text>
+  <text x="805" y="300" text-anchor="middle" font-size="13">summary,</text>
+  <text x="805" y="316" text-anchor="middle" font-size="13">clean, rejected</text>
+
+  <line x1="990" y1="325" x2="1078" y2="325" stroke="#1f2328" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1035" y="300" text-anchor="middle" font-size="13" font-weight="bold">CSV +</text>
+  <text x="1035" y="316" text-anchor="middle" font-size="13" font-weight="bold">JSON</text>
+
+  <polyline points="920,395 920,565 1058,565" fill="none" stroke="#57606a" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-grey)"/>
+  <text x="908" y="490" text-anchor="end" font-size="13" font-weight="bold" fill="#57606a">summary docs</text>
+  <text x="908" y="506" text-anchor="end" font-size="13" fill="#57606a">(optional, only if</text>
+  <text x="908" y="522" text-anchor="end" font-size="13" fill="#57606a">MONGODB_ATLAS_URL set)</text>
+
+  <line x1="640" y1="615" x2="640" y2="443" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-grey)"/>
+</svg>

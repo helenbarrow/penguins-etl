@@ -1,0 +1,14 @@
+{
+  "input_file": "data/penguins.csv",
+  "started_at": "2026-12-01T19:25:51+00:00",
+  "records_read": 344,
+  "records_rejected": 2,
+  "rejected_by_reason": {
+    "missing body_mass_g": 2
+  },
+  "duplicates_removed": 0,
+  "records_written": 342,
+  "summary_rows": 5,
+  "mongodb_documents_written": null,
+  "elapsed_seconds": 0.012
+}

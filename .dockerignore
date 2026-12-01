@@ -1,0 +1,13 @@
+# Not needed in the image
+.venv/
+__pycache__/
+.pytest_cache/
+.git/
+output/
+expected_output/
+assets/
+docs/
+# Secrets: never in the build context
+.env
+.aws/
+*.pem
